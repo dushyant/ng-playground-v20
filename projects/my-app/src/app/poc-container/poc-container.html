@@ -1,0 +1,34 @@
+<div class="poc-container">
+  <div class="poc-layout">
+    <!-- Left Navigation Sidebar -->
+    <aside class="poc-sidebar">
+      <app-poc-navigation 
+        (pocChanged)="onPocChanged($event)">
+      </app-poc-navigation>
+    </aside>
+
+    <!-- Right POC Content -->
+    <main class="poc-content">
+    <div class="poc-header">
+      <h1>{{ getPocInfo(currentPoc()).title }}</h1>
+      <p class="poc-description">{{ getPocInfo(currentPoc()).description }}</p>
+      
+      @if (!isPocAvailable(currentPoc())) {
+        <div class="coming-soon-banner">
+          <span class="icon">🚧</span>
+          <span class="text">This POC is coming soon! Currently showing placeholder content.</span>
+        </div>
+      }
+    </div>
+
+    <div class="poc-body">
+      <!-- Contact Info POC -->
+      @if (currentPoc() === 'contact-info') {
+        <div class="poc-wrapper">
+          <app-contact-info></app-contact-info>
+        </div>
+      }
+    </div>
+    </main>
+  </div>
+</div>

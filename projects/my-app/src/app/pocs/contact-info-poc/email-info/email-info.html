@@ -1,0 +1,39 @@
+<div class="email-info-container">
+  <h4>📧 Email Information</h4>
+  
+  <div class="input-group">
+    <label for="email-input">Email Address:</label>
+    <input 
+      id="email-input"
+      type="email" 
+      [value]="displayEmail()" 
+      (input)="onEmailInput($event)"
+      [class.invalid]="!isValid()"
+      placeholder="Enter email address"
+      class="email-input">
+    
+    @if (!isValid()) {
+      <div class="validation-message">
+        {{ validationMessage() }}
+      </div>
+    }
+  </div>
+
+  <div class="child-controls">
+    <button (click)="clearEmail()" class="btn btn-small btn-danger">Clear</button>
+    <button (click)="formatEmail()" class="btn btn-small btn-info">Format</button>
+  </div>
+
+  <div class="info-display">
+    <h5>Child Component State:</h5>
+    <div class="state-info">
+      <p><strong>Display Value:</strong> "{{ displayEmail() }}"</p>
+      <p><strong>Parent Value:</strong> "{{ emailValue() }}"</p>
+      <p><strong>Valid:</strong> 
+        <span [class]="isValid() ? 'valid' : 'invalid'">
+          {{ isValid() ? '✅' : '❌' }}
+        </span>
+      </p>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,71 @@
+<div class="phone-info-container">
+  <h4>📞 Phone Information</h4>
+  
+  <div class="input-group">
+    <label for="country-code">Country Code:</label>
+    <select 
+      id="country-code"
+      [value]="countryCodeValue()"
+      (change)="onCountryCodeChange($event)"
+      class="country-code-select">
+      @for (country of countryCodes; track country.code) {
+        <option [value]="country.code">
+          {{ country.name }}
+        </option>
+      }
+    </select>
+  </div>
+
+  <div class="input-group">
+    <label for="phone-input">Phone Number:</label>
+    <div class="phone-input-container">
+      <span class="country-code-display">{{ countryCodeValue() }}</span>
+      <input 
+        id="phone-input"
+        type="tel" 
+        [value]="displayPhone()" 
+        (input)="onPhoneInput($event)"
+        [class.invalid]="!isValid()"
+        [placeholder]="getPhonePlaceholder()"
+        class="phone-input">
+    </div>
+    
+    @if (!isValid()) {
+      <div class="validation-message">
+        {{ validationMessage() }}
+      </div>
+    }
+  </div>
+
+  <div class="input-group">
+    <label for="phone-type">Phone Type:</label>
+    <select 
+      id="phone-type"
+      [value]="phoneTypeValue()"
+      (change)="onPhoneTypeChange($event)"
+      class="phone-type-select">
+      <option value="mobile">📱 Mobile</option>
+      <option value="home">🏠 Home</option>
+      <option value="work">🏢 Work</option>
+    </select>
+  </div>
+
+  <div class="child-controls">
+    <button (click)="clearPhone()" class="btn btn-small btn-danger">Clear</button>
+  </div>
+
+  <div class="info-display">
+    <h5>Child Component State:</h5>
+    <div class="state-info">
+      <p><strong>Display Value:</strong> "{{ displayPhone() }}"</p>
+      <p><strong>Parent Value:</strong> "{{ phoneValue() }}"</p>
+      <p><strong>Country Code:</strong> {{ countryCodeValue() }}</p>
+      <p><strong>Type:</strong> {{ phoneTypeValue() }}</p>
+      <p><strong>Valid:</strong> 
+        <span [class]="isValid() ? 'valid' : 'invalid'">
+          {{ isValid() ? '✅' : '❌' }}
+        </span>
+      </p>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,44 @@
+<div class="poc-navigation">
+  <div class="navigation-header">
+    <h2>🧪 Angular POC Playground</h2>
+    <p>Explore different Angular concepts and patterns</p>
+  </div>
+
+  <div class="navigation-content">
+    @for (category of categories; track category.id) {
+      <div class="category-section">
+        <div class="category-header" [style.border-left-color]="category.color">
+          <h3>{{ category.name }}</h3>
+        </div>
+        
+        <div class="poc-list">
+          @for (poc of getPocsByCategory(category.id); track poc.id) {
+            <button 
+              class="poc-item"
+              [class.active]="activePoc() === poc.id"
+              [class.disabled]="!isPocAvailable(poc.id)"
+              [style.border-left-color]="getCategoryColor(poc.category)"
+              (click)="selectPoc(poc.id)"
+              [disabled]="!isPocAvailable(poc.id)">
+              
+              <div class="poc-icon">{{ poc.icon }}</div>
+              <div class="poc-details">
+                <div class="poc-title">
+                  {{ poc.title }}
+                  @if (!isPocAvailable(poc.id)) {
+                    <span class="coming-soon">Coming Soon</span>
+                  }
+                </div>
+                <div class="poc-description">{{ poc.description }}</div>
+              </div>
+              
+              @if (activePoc() === poc.id) {
+                <div class="active-indicator">▶</div>
+              }
+            </button>
+          }
+        </div>
+      </div>
+    }
+  </div>
+</div>

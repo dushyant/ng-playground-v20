@@ -1,0 +1,38 @@
+<div class="contact-info-container">
+  <h2>Contact Information Manager</h2>
+  
+  <!-- Parent Controls -->
+  <div class="parent-controls">
+    <h3>Parent Controls</h3>
+    <button (click)="loadContactData()" class="btn btn-primary">Load Sample Data</button>
+    <button (click)="clearData()" class="btn btn-secondary">Clear All Data</button>
+    <button (click)="saveContact()" class="btn btn-success">Save Contact</button>
+  </div>
+
+  <!-- Display current payload -->
+  <div class="payload-display">
+    <h3>Current Payload (Combined Data)</h3>
+    <pre>{{ contactPayload() | json }}</pre>
+  </div>
+
+  <!-- Child Components -->
+  <div class="child-components">
+    <div class="component-wrapper">
+      <app-email-info 
+        [emailValue]="emailData()"
+        (emailChange)="onEmailChange($event)">
+      </app-email-info>
+    </div>
+
+    <div class="component-wrapper">
+      <app-phone-info 
+        [phoneValue]="phoneData()"
+        [phoneTypeValue]="phoneTypeData()"
+        [countryCodeValue]="countryCodeData()"
+        (phoneChange)="onPhoneChange($event)"
+        (phoneTypeChange)="onPhoneTypeChange($event)"
+        (countryCodeChange)="onCountryCodeChange($event)">
+      </app-phone-info>
+    </div>
+  </div>
+</div>
